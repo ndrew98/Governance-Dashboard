@@ -49,6 +49,28 @@ export const registerUser = createAsyncThunk(
   }
 );
 
+/**
+ * 🔑 Change Password
+ * payload: { currentPassword, newPassword }
+ */
+export const changePassword = createAsyncThunk(
+  "auth/changePassword",
+  async (payload, thunkAPI) => {
+    try {
+      // Assumes user is authenticated and token is in localStorage
+      const token = localStorage.getItem("token");
+      const res = await axios.post(`${API}/change-password`, payload, {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      return res.data;
+    } catch (err) {
+      return thunkAPI.rejectWithValue(
+        err.response?.data?.message || "Change password failed"
+      );
+    }
+  }
+);
+
 const authSlice = createSlice({
   name: "auth",
   initialState,
@@ -83,6 +105,17 @@ const authSlice = createSlice({
         state.loading = false;
       })
       .addCase(registerUser.rejected, (state, action) => {
+        state.loading = false;
+        state.error = action.payload;
+      })
+      .addCase(changePassword.pending, (state) => {
+        state.loading = true;
+        state.error = null;
+      })
+      .addCase(changePassword.fulfilled, (state) => {
+        state.loading = false;
+      })
+      .addCase(changePassword.rejected, (state, action) => {
         state.loading = false;
         state.error = action.payload;
       });

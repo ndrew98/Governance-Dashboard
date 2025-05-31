@@ -1,5 +1,4 @@
 import { Routes, Route, Navigate } from "react-router-dom";
-import { useSelector } from "react-redux";
 
 import Login from "@/pages/Login";
 import Register from "@/pages/Register";
@@ -12,10 +11,11 @@ import RoleRedirect from "@/pages/RoleRedirect";
 import AdminDashboard from "@/pages/AdminDashboard";
 import UserDashboard from "@/pages/UserDashboard";
 import AuthWatcher from "@/components/AuthProvider"; // Handles auth state changes
+import Dashboard from "@/pages/Dashboard";
+import ExecutiveSummary from "@/pages/ExecutiveSummary";
+import PlaceholderPage from "@/pages/PlaceholderPage";
 
 function App() {
-  const { token } = useSelector((state) => state.auth);
-
   return (
     <>
       <AuthWatcher />
@@ -67,6 +67,104 @@ function App() {
                 <Risks />
               </ProtectedRoute>
             }
+          />
+
+          {/* Sidebar routes */}
+          <Route path="dashboard" element={<Dashboard />} />
+          <Route
+            path="executive-summary-report"
+            element={<ExecutiveSummary />}
+          />
+
+          {/* Compliance */}
+          <Route
+            path="compliance-overview"
+            element={<PlaceholderPage name="Compliance Overview" />}
+          />
+          <Route
+            path="compliance-controls"
+            element={<PlaceholderPage name="Compliance Controls" />}
+          />
+          <Route
+            path="compliance-policies"
+            element={<PlaceholderPage name="Compliance Policies" />}
+          />
+          <Route
+            path="compliance-assessments"
+            element={<PlaceholderPage name="Compliance Assessments" />}
+          />
+
+          {/* Risk Management */}
+          <Route
+            path="risk-register"
+            element={<PlaceholderPage name="Risk Register" />}
+          />
+          <Route
+            path="risk-matrix"
+            element={<PlaceholderPage name="Risk Matrix" />}
+          />
+          <Route
+            path="risk-treatments"
+            element={<PlaceholderPage name="Risk Treatment Plans" />}
+          />
+
+          {/* Security */}
+          <Route
+            path="security-overview"
+            element={<PlaceholderPage name="Security Overview" />}
+          />
+          <Route
+            path="security-incidents"
+            element={<PlaceholderPage name="Security Incidents" />}
+          />
+          <Route
+            path="security-vulnerabilities"
+            element={<PlaceholderPage name="Security Vulnerabilities" />}
+          />
+
+          {/* Asset Management */}
+          <Route
+            path="asset-inventory"
+            element={<PlaceholderPage name="Asset Inventory" />}
+          />
+          <Route
+            path="asset-lifecycle"
+            element={<PlaceholderPage name="Asset Lifecycle" />}
+          />
+          <Route
+            path="asset-compliance"
+            element={<PlaceholderPage name="Asset Compliance" />}
+          />
+
+          {/* Audit */}
+          <Route
+            path="audit-overview"
+            element={<PlaceholderPage name="Audit Overview" />}
+          />
+          <Route
+            path="audit-findings"
+            element={<PlaceholderPage name="Audit Findings" />}
+          />
+          <Route
+            path="audit-schedule"
+            element={<PlaceholderPage name="Audit Schedule" />}
+          />
+
+          {/* Reports */}
+          <Route path="reports" element={<PlaceholderPage name="Reports" />} />
+
+          {/* Settings */}
+          <Route
+            path="settings-profile"
+            element={<PlaceholderPage name="Settings Profile" />}
+          />
+          <Route
+            path="settings-notifications"
+            element={<PlaceholderPage name="Settings Notifications" />}
+          />
+          <Route
+            path="settings-integrations"
+            element={<PlaceholderPage name="Settings Integrations" />}
           />
         </Route>
 
