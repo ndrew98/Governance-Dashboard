@@ -30,7 +30,7 @@ export default function DashboardLayout() {
   const handleSidebarClose = () => setSidebarOpen(false);
 
   return (
-    <div className="flex min-h-screen bg-gray-100">
+    <div className="flex min-h-screen bg-gradient-to-tr from-blue-50 via-white to-purple-100">
       {/* Sidebar (overlay on mobile, static on desktop) */}
       {/* Mobile overlay */}
       <div
@@ -45,13 +45,15 @@ export default function DashboardLayout() {
       {/* Sidebar itself */}
       <aside
         className={`
-          fixed inset-y-0 left-0 z-50
+          fixed left-0 z-50
           transform transition-transform duration-200 ease-in-out
-          bg-white shadow-lg
-          ${sidebarCollapsed ? "w-16" : "w-64"}
+          bg-white/80 backdrop-blur-md shadow-2xl border-r border-gray-200
+          ${sidebarOpen ? "w-full h-full top-0" : "inset-y-0"}
+          ${sidebarCollapsed ? "lg:w-16" : "lg:w-64"}
           ${sidebarOpen ? "translate-x-0" : "-translate-x-full"}
-          lg:translate-x-0 lg:static lg:inset-0
+          lg:translate-x-0 lg:static lg:inset-0 lg:h-auto
         `}
+        style={{ boxShadow: "0 8px 32px 0 rgba(31, 38, 135, 0.15)" }}
       >
         <Sidebar
           user={user}
@@ -59,6 +61,7 @@ export default function DashboardLayout() {
           setSidebarCollapsed={setSidebarCollapsed}
           onLogout={() => dispatch(logout())}
           onNavigate={handleSidebarClose}
+          mobileOverlay={sidebarOpen}
         />
         {/* Hamburger for closing on mobile */}
         <button
@@ -75,7 +78,7 @@ export default function DashboardLayout() {
       <div
         className={`
           flex-1 flex flex-col min-h-screen transition-all duration-200
-          ${sidebarCollapsed ? "lg:ml-16" : "lg:ml-64"}
+          ${sidebarCollapsed ? "lg:ml-0" : "lg:ml-0"}
         `}
       >
         {/* Header */}
@@ -89,8 +92,12 @@ export default function DashboardLayout() {
           />
         </div>
         {/* Main dashboard content */}
-        <main className="flex-1 p-0 overflow-y-auto bg-white">
-          <Outlet />
+        <main className="flex-1 flex justify-center items-start  overflow-y-auto">
+          <div className="w-full ">
+            <div className=" bg-white/90 p-0 md: min-h-[60vh] border border-gray-100">
+              <Outlet />
+            </div>
+          </div>
         </main>
       </div>
     </div>

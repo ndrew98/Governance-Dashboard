@@ -17,6 +17,7 @@ export default function Sidebar({
   setSidebarCollapsed = () => {},
   onLogout = () => {},
   onNavigate = () => {},
+  mobileOverlay = false, // new prop for mobile overlay mode
 }) {
   const [openDropdown, setOpenDropdown] = useState(null);
   const navigate = useNavigate();
@@ -31,9 +32,10 @@ export default function Sidebar({
 
   return (
     <nav
-      className={`h-full flex flex-col bg-white shadow-lg transition-all duration-300 ease-in-out ${
-        sidebarCollapsed ? "w-16" : "w-64"
-      }`}
+      className={`flex flex-col bg-white shadow-lg transition-all duration-300 ease-in-out
+        ${mobileOverlay ? "fixed inset-0 z-50 w-screen h-screen" : "h-full"}
+        ${mobileOverlay ? "" : sidebarCollapsed ? "w-16" : "w-64"}
+      `}
       aria-label="Sidebar"
     >
       {/* Logo and collapse/expand */}
