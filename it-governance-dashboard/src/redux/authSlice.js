@@ -2,7 +2,7 @@
 import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import axios from "axios";
 
-const API = "http://localhost:1337/api/auth"; // Express backend
+const API = "http://localhost:5000/api/auth"; // Express backend
 
 // Get saved values from localStorage
 const tokenFromStorage = localStorage.getItem("token");

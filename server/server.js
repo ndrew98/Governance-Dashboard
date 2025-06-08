@@ -2,40 +2,56 @@ const express = require("express");
 const dotenv = require("dotenv");
 const cors = require("cors");
 const { connectDB, sequelize } = require("./config/db");
+
+// ✅ Route imports
 const authRoutes = require("./routes/authRoutes");
 const policyRoutes = require("./routes/policyRoutes");
 const riskRoutes = require("./routes/riskRoutes");
+const dashboardRoutes = require("./routes/dashboardRoutes"); // Optional: if added
+const controlRoutes = require("./routes/controlRoutes");
+const assetRoutes = require("./routes/assetRoutes");
 
-// ✅ REGISTER MODELS
+// ✅ Register models before sync
 const User = require("./models/User");
 const Policy = require("./models/Policy");
 const Risk = require("./models/Risk");
 
-// ✅ Load environment variables
+// ✅ Load env variables
 dotenv.config();
 
-// ✅ Initialize Express app
+// ✅ Initialize app
 const app = express();
 app.use(cors());
 app.use(express.json());
 
+// ✅ API routes
 app.use("/api/auth", authRoutes);
 app.use("/api/policies", policyRoutes);
 app.use("/api/risks", riskRoutes);
+app.use("/api/dashboard", dashboardRoutes); // optional if route exists
+app.use("/api/controls", controlRoutes);
+app.use("/api/assets", assetRoutes);
 
-// ✅ Wrap in a named async function
+// ✅ Health check route (optional)
+app.get("/", (req, res) => {
+  res.send("✅ IT Governance API running");
+});
+
+// ✅ Start server
 const startServer = async () => {
   try {
     await connectDB();
-    await sequelize.sync();
+    await sequelize.sync({ alter: true }); // Safely apply model changes
     console.log("✅ All models synced");
 
     const PORT = process.env.PORT || 5000;
-    app.listen(PORT, () => console.log(`🚀 Server running on port ${PORT}`));
+    app.listen(PORT, () =>
+      console.log(`🚀 Server running on http://localhost:${PORT}`)
+    );
   } catch (err) {
     console.error("❌ Server startup failed:", err.message);
     process.exit(1);
   }
 };
 
-startServer(); // ✅ Call the function!
+startServer();

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import { Shield, Menu, X } from "lucide-react";
 
 /**
@@ -21,6 +21,7 @@ export default function Sidebar({
 }) {
   const [openDropdown, setOpenDropdown] = useState(null);
   const navigate = useNavigate();
+  const location = useLocation();
 
   const toggleDropdown = (label) =>
     setOpenDropdown(openDropdown === label ? null : label);
@@ -32,7 +33,7 @@ export default function Sidebar({
 
   return (
     <nav
-      className={`flex flex-col bg-white shadow-lg transition-all duration-300 ease-in-out
+      className={`flex flex-col bg-secondary shadow-lg transition-all duration-300 ease-in-out
         ${mobileOverlay ? "fixed inset-0 z-50 w-screen h-screen" : "h-full"}
         ${mobileOverlay ? "" : sidebarCollapsed ? "w-16" : "w-64"}
       `}
@@ -41,8 +42,8 @@ export default function Sidebar({
       {/* Logo and collapse/expand */}
       <div className="flex items-center justify-between p-4 border-b">
         <div className="flex items-center">
-          <div className="w-8 h-8 bg-blue-500 rounded-md flex items-center justify-center">
-            <Shield className="text-white w-5 h-5" />
+          <div className="w-8 h-8 bg-primary rounded-md flex items-center justify-center">
+            <Shield className="text-primary-foreground w-5 h-5" />
           </div>
           {!sidebarCollapsed && (
             <span className="ml-3 font-bold text-lg whitespace-nowrap">
@@ -66,8 +67,10 @@ export default function Sidebar({
 
       {/* User Profile */}
       <div className="p-4 border-b flex items-center">
-        <div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center flex-shrink-0">
-          <i className="fas fa-user text-blue-500"></i>
+        <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
+          <i className="fas fa-user text-primary">
+            <img src="/it-governance-dashboard/public/Andrew_pic.svg" alt="" />
+          </i>
         </div>
         {!sidebarCollapsed && (
           <div className="ml-3 min-w-0 flex-1">
@@ -104,6 +107,7 @@ export default function Sidebar({
           { label: "Vulnerabilities", path: "security-vulnerabilities" },
         ])}
         {renderDropdown("Asset Management", "server", [
+          { label: "Overview", path: "asset-overview" },
           { label: "Inventory", path: "asset-inventory" },
           { label: "Lifecycle", path: "asset-lifecycle" },
           { label: "Compliance", path: "asset-compliance" },
@@ -134,18 +138,23 @@ export default function Sidebar({
   );
 
   function renderNavItem(label, icon, path) {
+    // Determine if this nav item is active
+    const isActive = location.pathname === `/dashboard/${path}`;
     return (
       <button
         onClick={() => handleNav(path)}
-        className={`w-full flex items-center p-3 rounded-lg hover:bg-gray-100 hover:text-blue-700 ${
-          sidebarCollapsed ? "justify-center" : ""
-        }`}
+        className={`w-full flex items-center p-3 rounded-lg
+          text-white
+          ${isActive ? "text-pink-500 font-semibold" : ""}
+          hover:text-yellow-400
+          ${sidebarCollapsed ? "justify-center" : ""}
+        `}
         title={sidebarCollapsed ? label : ""}
       >
         <i
-          className={`fas fa-${icon} ${
-            sidebarCollapsed ? "text-lg" : "w-6"
-          } text-gray-500`}
+          className={`fas fa-${icon} ${sidebarCollapsed ? "text-lg" : "w-6"} ${
+            isActive ? "text-pink-500" : "text-white"
+          }`}
         ></i>
         {!sidebarCollapsed && (
           <span className="ml-3 whitespace-nowrap">{label}</span>
@@ -165,10 +174,10 @@ export default function Sidebar({
             setSidebarCollapsed(false);
             setTimeout(() => setOpenDropdown(label), 100);
           }}
-          className="w-full flex items-center p-3 rounded-lg hover:bg-gray-100 hover:text-blue-700 text-gray-700 justify-center"
+          className="w-full flex items-center p-3 rounded-lg hover:text-yellow-400 text-white justify-center"
           title={label}
         >
-          <i className={`fas fa-${icon} text-lg text-gray-500 `}></i>
+          <i className={`fas fa-${icon} text-lg text-white`}></i>
         </button>
       );
     }
@@ -177,11 +186,11 @@ export default function Sidebar({
       <div>
         <button
           onClick={() => toggleDropdown(label)}
-          className="w-full flex items-center p-3 rounded-lg hover:bg-gray-100 text-gray-700 hover:text-blue-700"
+          className="w-full flex items-center p-3 rounded-lg text-white hover:text-yellow-400"
           aria-expanded={isOpen}
           aria-controls={`dropdown-${label}`}
         >
-          <i className={`fas fa-${icon} w-6 text-gray-500 `}></i>
+          <i className={`fas fa-${icon} w-6 text-white`}></i>
           <span className="ml-3 whitespace-nowrap">{label}</span>
           <i
             className={`fas fa-chevron-down ml-auto text-xs text-gray-400 transition-transform ${
@@ -191,16 +200,23 @@ export default function Sidebar({
         </button>
         {isOpen && (
           <ul className="ml-9 mt-1 space-y-1" id={`dropdown-${label}`}>
-            {items.map((item) => (
-              <li key={item.path}>
-                <button
-                  onClick={() => handleNav(item.path)}
-                  className="w-full flex items-center p-2 rounded-lg hover:bg-gray-100 text-sm text-gray-600"
-                >
-                  {item.label}
-                </button>
-              </li>
-            ))}
+            {items.map((item) => {
+              const isActive = location.pathname === `/dashboard/${item.path}`;
+              return (
+                <li key={item.path}>
+                  <button
+                    onClick={() => handleNav(item.path)}
+                    className={`w-full flex items-center p-2 rounded-lg text-sm
+                      text-white
+                      ${isActive ? "text-pink-500 font-semibold" : ""}
+                      hover:text-yellow-400
+                    `}
+                  >
+                    {item.label}
+                  </button>
+                </li>
+              );
+            })}
           </ul>
         )}
       </div>

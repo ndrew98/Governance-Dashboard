@@ -14,6 +14,17 @@ import AuthWatcher from "@/components/AuthProvider"; // Handles auth state chang
 import Dashboard from "@/pages/Dashboard";
 import ExecutiveSummary from "@/pages/ExecutiveSummary";
 import PlaceholderPage from "@/pages/PlaceholderPage";
+import ComplianceControls from "@/pages/ComplianceControls";
+import ComplianceOverview from "./pages/ComplianceOverview";
+import ComplianceAssessments from "./pages/ComplianceAssessments";
+import RiskRegister from "@/pages/RiskRegister";
+import RiskMatrix from "./pages/RiskMatrix";
+import RiskTreatmentPlan from "./pages/RiskTreatmentPlan";
+import SecurityOverview from "./pages/SecurityOverview";
+import SecurityIncident from "./pages/SecurityIncident";
+import SecurityVulnerabilities from "./pages/SecurityVulnerabilities";
+import AssetOverview from "./pages/AssetOverview";
+import AssetInventory from "./pages/AssetInventory";
 
 function App() {
   return (
@@ -71,61 +82,60 @@ function App() {
 
           {/* Sidebar routes */}
           <Route path="dashboard" element={<Dashboard />} />
-          <Route
-            path="executive-summary-report"
-            element={<ExecutiveSummary />}
-          />
 
           {/* Compliance */}
           <Route
-            path="compliance-overview"
-            element={<PlaceholderPage name="Compliance Overview" />}
+            path="asset-inventory"
+            element={<AssetInventory name="Asset Inventory" />}
           />
           <Route
             path="compliance-controls"
-            element={<PlaceholderPage name="Compliance Controls" />}
+            element={<ComplianceControls name="Compliance Controls" />}
           />
           <Route
             path="compliance-policies"
-            element={<PlaceholderPage name="Compliance Policies" />}
+            element={<Policies name="Compliance Policies" />}
           />
           <Route
             path="compliance-assessments"
-            element={<PlaceholderPage name="Compliance Assessments" />}
+            element={<ComplianceAssessments name="Compliance Assessments" />}
           />
 
           {/* Risk Management */}
           <Route
             path="risk-register"
-            element={<PlaceholderPage name="Risk Register" />}
+            element={<RiskRegister name="Risk Register" />}
           />
           <Route
             path="risk-matrix"
-            element={<PlaceholderPage name="Risk Matrix" />}
+            element={<RiskMatrix name="Risk Matrix" />}
           />
           <Route
             path="risk-treatments"
-            element={<PlaceholderPage name="Risk Treatment Plans" />}
+            element={<RiskTreatmentPlan name="Risk Treatment Plans" />}
           />
 
           {/* Security */}
           <Route
             path="security-overview"
-            element={<PlaceholderPage name="Security Overview" />}
+            element={<SecurityOverview name="Security Overview" />}
           />
-          <Route
-            path="security-incidents"
-            element={<PlaceholderPage name="Security Incidents" />}
-          />
+          <Route path="security-incidents" element={<SecurityIncident />} />
           <Route
             path="security-vulnerabilities"
-            element={<PlaceholderPage name="Security Vulnerabilities" />}
+            element={
+              <SecurityVulnerabilities name="Security Vulnerabilities" />
+            }
           />
 
           {/* Asset Management */}
           <Route
+            path="asset-overview"
+            element={<AssetOverview name="Asset Overview" />}
+          />
+          <Route
             path="asset-inventory"
-            element={<PlaceholderPage name="Asset Inventory" />}
+            element={<AssetInventory name="Asset Inventory" />}
           />
           <Route
             path="asset-lifecycle"
