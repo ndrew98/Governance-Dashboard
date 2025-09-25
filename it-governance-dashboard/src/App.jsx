@@ -82,11 +82,25 @@ function App() {
 
           {/* Sidebar routes */}
           <Route path="dashboard" element={<Dashboard />} />
+          <Route
+            path="executive-summary-report"
+            element={<ExecutiveSummary name="Executive Summary" />}
+          />
+
+          <Route
+            path="asset-overview"
+            element={<AssetOverview name="Asset Overview" />}
+          />
 
           {/* Compliance */}
           <Route
             path="asset-inventory"
             element={<AssetInventory name="Asset Inventory" />}
+          />
+
+          <Route
+            path="compliance-overview"
+            element={<ComplianceOverview name="Compliance Overview" />}
           />
           <Route
             path="compliance-controls"

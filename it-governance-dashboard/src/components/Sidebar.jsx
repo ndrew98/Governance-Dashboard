@@ -69,7 +69,7 @@ export default function Sidebar({
       <div className="p-4 border-b flex items-center">
         <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
           <i className="fas fa-user text-primary">
-            <img src="/it-governance-dashboard/public/Andrew_pic.svg" alt="" />
+            <img src="http://localhost:5000/uploads/Andrew_pic.svg" alt="" />
           </i>
         </div>
         {!sidebarCollapsed && (
